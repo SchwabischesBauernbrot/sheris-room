@@ -1,0 +1,32 @@
+{
+    "app-id": "com.kuriyama.SherisROOM",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "46",
+    "sdk": "org.gnome.Sdk",
+    "command": "SherisROOM",
+    "finish-args": [
+        "--socket=x11",
+        "--socket=wayland",
+        "--share=ipc",
+        "--device=all",
+        "--filesystem=home"
+    ],
+    "modules": [
+        {
+            "name": "SherisROOM",
+            "buildsystem": "simple",
+            "build-commands": [
+                "install -Dm755 SherisROOM /app/bin/SherisROOM",
+                "install -Dm644 icon.png /app/share/icons/hicolor/scalable/apps/com.kuriyama.SherisROOM.svg",
+                "install -Dm644 com.kuriyama.SherisROOM.desktop /app/share/applications/com.kuriyama.SherisROOM.desktop"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://gitlab.com/ansakamon.contato/sheris-room-source_code",
+                    "commit": "OCommitDoSeuJogo"
+                }
+            ]
+        }
+    ]
+}
